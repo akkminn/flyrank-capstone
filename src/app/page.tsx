@@ -7,7 +7,7 @@ import { buttonVariants } from "@/components/ui/button";
 
 const FACTS = [
     { label: "Based in", value: "Bangkok, Thailand" },
-    { label: "Now", value: "Front-end AI Engineering Intern, FlyRank AI" },
+    { label: "Now", value: "Full-Stack Developer, Theinngu" },
     { label: "Studying", value: "ICT, Rangsit University" },
 ];
 

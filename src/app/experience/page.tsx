@@ -1,5 +1,7 @@
 import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
 import {
+    ArrowUpRight01Icon,
+    Award01Icon,
     Briefcase01Icon,
     Calendar01Icon,
     FlaskConicalIcon,
@@ -39,12 +41,12 @@ const ROLES: Role[] = [
     {
         title: "Full-Stack Developer",
         org: "Theinngu Yogi Management System",
-        dates: "02/2025 – Present",
+        dates: "12/2024 – Present",
         location: "Remote",
         active: true,
         icon: Briefcase01Icon,
         summary:
-            "An internal management system for a Myanmar Buddhist meditation organization, tracking retreat participants, volunteers, regional groups, and classes — 814 commits authored across the frontend and backend.",
+            "An internal management system for a Myanmar Buddhist meditation organization, tracking retreat participants, volunteers, regional groups, and classes — 900+ commits authored across the frontend and backend.",
         bullets: [
             "Designed the PostgreSQL schema and data-access layer across ~15 entity modules, including migration flows for legacy records.",
             "Built a generic specification-based search layer used by every entity's search endpoint, instead of per-entity query code.",
@@ -66,6 +68,46 @@ const ROLES: Role[] = [
     },
 ];
 
+type Study = {
+    title: string;
+    course: string;
+    summary: string;
+    href?: string;
+};
+
+const RESEARCH: Study[] = [
+    {
+        title: "Which Thai road crashes turn fatal?",
+        course: "ICT 324 Data Mining · first author, team of 3 · 2026",
+        summary:
+            "Compared five model families under four class-imbalance strategies on 168,768 Thai Ministry of Transport incidents, with time-ordered validation and a test year scored once. The chosen model, LightGBM with class weights, reached fatal recall 0.660 and ROC-AUC 0.851 on 2026; class weights more than doubled fatal recall, while SMOTE-NC did not help. Replicated on 412,276 UK STATS19 collisions.",
+        href: "https://kingzenon.github.io/research/",
+    },
+    {
+        title: "Generative AI & job-search outcomes",
+        course: "ICT 402 Research Methodology · co-researcher, team of 3 · 2026",
+        summary:
+            "Co-researcher on a study of how generative-AI tools relate to real job-search outcomes among ICT students (Rangsit University). Designed the TAM-based survey and built the full data-cleaning and analysis pipeline in Python; ran regression, correlation, and diagnostic tests. AI resume/CV optimisation was the only tool type with a significant, independent link to outcomes (β = .37, p = .020).",
+    },
+];
+
+type Certification = { name: string; issuer: string; date: string };
+
+const CERTIFICATIONS: Certification[] = [
+    {
+        name: "Front-end AI Engineering & AI Fluency (internship completion)",
+        issuer: "FlyRank",
+        date: "Oct 2026",
+    },
+    { name: "AI Fluency & Claude Tooling (13 certificates)", issuer: "Anthropic", date: "Aug–Sep 2026" },
+    { name: "Build Generative AI Agents with Vertex AI and Flutter", issuer: "Google Cloud", date: "Apr 2026" },
+    { name: "Create Generative AI Apps on Google Cloud", issuer: "Google Cloud", date: "Apr 2026" },
+    { name: "Gemini for end-to-end SDLC", issuer: "Google Cloud", date: "Mar 2026" },
+    { name: "The Basics of Google Cloud Compute", issuer: "Google Cloud", date: "Mar 2026" },
+    { name: "Responsive Web Design", issuer: "freeCodeCamp", date: "2024" },
+    { name: "Google UX Design Certificate", issuer: "Coursera", date: "Aug 2023" },
+];
+
 export default function ExperiencePage() {
     return (
         <PageContainer>
@@ -75,7 +117,7 @@ export default function ExperiencePage() {
             </div>
             <h1 className="text-3xl font-bold tracking-tight">Experience</h1>
             <p className="mt-4 max-w-2xl text-lg text-slate-300">
-                Professional work, plus the research and leadership alongside it.
+                Professional work, plus the research, leadership and certifications alongside it.
             </p>
 
             <div className="mt-10 space-y-6">
@@ -143,36 +185,65 @@ export default function ExperiencePage() {
                 ))}
             </div>
 
+            <h2 className="mt-12 mb-4 flex items-center gap-2 font-mono text-xs text-slate-400">
+                <HugeiconsIcon icon={FlaskConicalIcon} size={14} aria-hidden="true" />
+                Research
+            </h2>
+            <div className="grid gap-6 sm:grid-cols-2">
+                {RESEARCH.map((study) => (
+                    <article
+                        key={study.title}
+                        className="flex flex-col rounded-2xl border border-white/10 bg-white/5 p-6"
+                    >
+                        <p className="font-mono text-xs text-slate-400">{study.course}</p>
+                        <h3 className="mt-2 text-lg font-semibold text-white">{study.title}</h3>
+                        <p className="mt-2 text-sm text-slate-300">{study.summary}</p>
+                        {study.href && (
+                            <a
+                                href={study.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="mt-4 flex items-center gap-1 text-sm font-medium text-slate-300 hover:text-white"
+                            >
+                                Read the project page
+                                <HugeiconsIcon icon={ArrowUpRight01Icon} size={14} aria-hidden="true" />
+                            </a>
+                        )}
+                    </article>
+                ))}
+            </div>
+
             <div className="mt-10 grid gap-6 sm:grid-cols-2">
                 <article className="rounded-2xl border border-white/10 bg-white/5 p-6">
-                    <div className="mb-2 flex items-center gap-2 font-mono text-xs text-slate-400">
-                        <HugeiconsIcon icon={FlaskConicalIcon} size={14} aria-hidden="true" />
-                        Research
-                    </div>
-                    <h2 className="text-lg font-semibold text-white">
-                        Generative AI &amp; job-search outcomes
-                    </h2>
-                    <p className="mt-2 text-sm text-slate-300">
-                        Co-researcher on a study of how generative-AI tools relate to
-                        real job-search outcomes among ICT students (Rangsit University).
-                        Built the full data-cleaning and analysis pipeline in Python;
-                        ran regression, correlation, and diagnostic tests.
-                    </p>
-                </article>
-                <article className="rounded-2xl border border-white/10 bg-white/5 p-6">
-                    <div className="mb-2 flex items-center gap-2 font-mono text-xs text-slate-400">
+                    <h2 className="mb-2 flex items-center gap-2 font-mono text-xs text-slate-400">
                         <HugeiconsIcon icon={UserGroupIcon} size={14} aria-hidden="true" />
                         Leadership
-                    </div>
-                    <h2 className="text-lg font-semibold text-white">
-                        AI symposium committee lead
                     </h2>
+                    <h3 className="text-lg font-semibold text-white">
+                        AI symposium committee lead
+                    </h3>
                     <p className="mt-2 text-sm text-slate-300">
                         Team leader for a 19-member, five-team committee organizing
                         the &ldquo;Generative AI and the Future of ICT Learning&rdquo;
                         symposium at Rangsit International College — personally secured the
                         keynote speaker and delivered a 64-attendee event.
                     </p>
+                </article>
+                <article className="rounded-2xl border border-white/10 bg-white/5 p-6">
+                    <h2 className="mb-2 flex items-center gap-2 font-mono text-xs text-slate-400">
+                        <HugeiconsIcon icon={Award01Icon} size={14} aria-hidden="true" />
+                        Certifications
+                    </h2>
+                    <ul className="space-y-2.5 text-sm">
+                        {CERTIFICATIONS.map((cert) => (
+                            <li key={cert.name}>
+                                <p className="text-slate-300">{cert.name}</p>
+                                <p className="font-mono text-xs text-slate-400">
+                                    {cert.issuer} · {cert.date}
+                                </p>
+                            </li>
+                        ))}
+                    </ul>
                 </article>
             </div>
         </PageContainer>
