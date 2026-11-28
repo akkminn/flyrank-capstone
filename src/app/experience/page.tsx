@@ -1,6 +1,6 @@
+import Link from "next/link";
 import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
 import {
-    ArrowUpRight01Icon,
     Award01Icon,
     Briefcase01Icon,
     Calendar01Icon,
@@ -72,7 +72,7 @@ type Study = {
     title: string;
     course: string;
     summary: string;
-    href?: string;
+    href: string;
 };
 
 const RESEARCH: Study[] = [
@@ -81,13 +81,14 @@ const RESEARCH: Study[] = [
         course: "ICT 324 Data Mining · first author, team of 3 · 2026",
         summary:
             "Compared five model families under four class-imbalance strategies on 168,768 Thai Ministry of Transport incidents, with time-ordered validation and a test year scored once. The chosen model, LightGBM with class weights, reached fatal recall 0.660 and ROC-AUC 0.851 on 2026; class weights more than doubled fatal recall, while SMOTE-NC did not help. Replicated on 412,276 UK STATS19 collisions.",
-        href: "https://kingzenon.github.io/research/",
+        href: "/research#road-crash-severity",
     },
     {
         title: "Generative AI & job-search outcomes",
         course: "ICT 402 Research Methodology · co-researcher, team of 3 · 2026",
         summary:
             "Co-researcher on a study of how generative-AI tools relate to real job-search outcomes among ICT students (Rangsit University). Designed the TAM-based survey and built the full data-cleaning and analysis pipeline in Python; ran regression, correlation, and diagnostic tests. AI resume/CV optimisation was the only tool type with a significant, independent link to outcomes (β = .37, p = .020).",
+        href: "/research#ai-job-search",
     },
 ];
 
@@ -198,22 +199,17 @@ export default function ExperiencePage() {
                         <p className="font-mono text-xs text-slate-400">{study.course}</p>
                         <h3 className="mt-2 text-lg font-semibold text-white">{study.title}</h3>
                         <p className="mt-2 text-sm text-slate-300">{study.summary}</p>
-                        {study.href && (
-                            <a
-                                href={study.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="mt-4 flex items-center gap-1 text-sm font-medium text-slate-300 hover:text-white"
-                            >
-                                Read the project page
-                                <HugeiconsIcon icon={ArrowUpRight01Icon} size={14} aria-hidden="true" />
-                            </a>
-                        )}
+                        <Link
+                            href={study.href}
+                            className="mt-auto pt-4 text-sm font-medium text-slate-300 hover:text-white"
+                        >
+                            Read the full study →
+                        </Link>
                     </article>
                 ))}
             </div>
 
-            <div className="mt-10 grid gap-6 sm:grid-cols-2">
+            <div className="mt-10 space-y-6">
                 <article className="rounded-2xl border border-white/10 bg-white/5 p-6">
                     <h2 className="mb-2 flex items-center gap-2 font-mono text-xs text-slate-400">
                         <HugeiconsIcon icon={UserGroupIcon} size={14} aria-hidden="true" />
@@ -226,15 +222,16 @@ export default function ExperiencePage() {
                         Team leader for a 19-member, five-team committee organizing
                         the &ldquo;Generative AI and the Future of ICT Learning&rdquo;
                         symposium at Rangsit International College — personally secured the
-                        keynote speaker and delivered a 64-attendee event.
+                        keynote speaker and delivered a 64-attendee event, rated 4.42/5 by
+                        attendees.
                     </p>
                 </article>
                 <article className="rounded-2xl border border-white/10 bg-white/5 p-6">
-                    <h2 className="mb-2 flex items-center gap-2 font-mono text-xs text-slate-400">
+                    <h2 className="mb-4 flex items-center gap-2 font-mono text-xs text-slate-400">
                         <HugeiconsIcon icon={Award01Icon} size={14} aria-hidden="true" />
                         Certifications
                     </h2>
-                    <ul className="space-y-2.5 text-sm">
+                    <ul className="grid gap-x-8 gap-y-3 text-sm sm:grid-cols-2">
                         {CERTIFICATIONS.map((cert) => (
                             <li key={cert.name}>
                                 <p className="text-slate-300">{cert.name}</p>

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Award01Icon, HeartIcon, SourceCodeIcon, User03Icon } from "@hugeicons/core-free-icons";
 
@@ -59,6 +60,12 @@ export default function AboutPage() {
                         Rangsit University, and previously spent 34 weeks volunteering
                         as a mathematics teacher.
                     </p>
+                    <Link
+                        href="/research"
+                        className="mt-4 inline-block text-sm font-medium text-slate-300 hover:text-white"
+                    >
+                        Read both studies →
+                    </Link>
                 </article>
 
                 <article className="rounded-2xl border border-white/10 bg-white/5 p-6">

@@ -10,6 +10,7 @@ const ROUTES = [
     "/projects",
     "/projects/studybuddy",
     "/projects/menuchecker",
+    "/research",
     "/contact",
     "/lab/buttons",
     "/health",

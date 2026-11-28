@@ -40,6 +40,7 @@ describe("runCommand", () => {
             expect(runCommand("cd about")).toMatchObject({ type: "navigate", href: "/about" });
             expect(runCommand("cd /contact")).toMatchObject({ type: "navigate", href: "/contact" });
             expect(runCommand("cd home")).toMatchObject({ type: "navigate", href: "/" });
+            expect(runCommand("cd research")).toMatchObject({ type: "navigate", href: "/research" });
         });
 
         it("says so when the page does not exist, or none was given", () => {

@@ -4,9 +4,8 @@ export type Project = {
     summary: string;
     stack: string[];
     // "live": deployed and usable. "built": finished and in a repo, but not
-    // deployed. "completed": finished work that isn't software (research).
-    // "concept": not built yet.
-    status: "concept" | "built" | "completed" | "live";
+    // deployed. "concept": not built yet. (Research lives on /research.)
+    status: "concept" | "built" | "live";
     // Where "View project" goes: a detail page under /projects/, or, for a
     // project without one, its own card on the Projects page (/projects#<id>).
     href: string;
@@ -44,25 +43,6 @@ export const PROJECTS: Project[] = [
         stack: ["React", "TypeScript", "Tailwind CSS", "dnd-kit", "Django", "Hono"],
         status: "built",
         href: "/projects#synergize",
-    },
-    {
-        id: "road-crash-severity-research",
-        name: "Road-Crash Severity Research",
-        summary:
-            "Which Thai road crashes turn fatal? A three-person team study (ICT 324 Data Mining) on 168,768 Ministry of Transport incidents, comparing five model families under four class-imbalance strategies with time-ordered validation and a UK STATS19 replication. The chosen model, LightGBM with class weights, scored once on the held-out 2026 test year: fatal recall 0.660, precision 0.347, ROC-AUC 0.851.",
-        stack: ["Python", "scikit-learn", "LightGBM", "XGBoost", "imbalanced-learn", "CRISP-DM"],
-        status: "completed",
-        href: "/projects#road-crash-severity-research",
-        liveHref: "https://kingzenon.github.io/research/",
-    },
-    {
-        id: "ai-job-search-research",
-        name: "AI & Job-Search Research",
-        summary:
-            "A three-person team study (ICT 402 Research Methodology) of how international ICT students' use of generative-AI tools and job platforms relates to their internship and job-search outcomes. Role: the TAM-based survey design (n = 76, 63 valid) and the Python cleaning and analysis pipeline. Finding: AI resume/CV optimisation was the only significant predictor of outcomes (β = .37, p = .020).",
-        stack: ["Python", "Survey design (TAM)", "Regression", "Shapiro–Wilk", "VIF", "Cronbach's alpha"],
-        status: "completed",
-        href: "/projects#ai-job-search-research",
     },
     {
         id: "study-buddy",

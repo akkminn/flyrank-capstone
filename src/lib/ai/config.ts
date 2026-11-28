@@ -42,7 +42,8 @@ Current & professional experience (see the Experience page for detail):
   time-ordered validation. The chosen model, LightGBM with class weights, scored once on the 2026 test
   year: fatal recall 0.660, precision 0.347, F1 0.454, ROC-AUC 0.851. Class weights raised fatal recall
   from 0.23 to about 0.55; SMOTE-NC did not help boosted trees. Replicated on 412,276 UK STATS19
-  collisions. Project page: https://kingzenon.github.io/research/
+  collisions. Full write-up on this site's Research page; the team's project site is
+  https://kingzenon.github.io/research/
 - Leadership: team leader for a 19-member committee that organized a 64-attendee AI symposium at
   Rangsit University (4.42/5 average satisfaction).
 
@@ -82,7 +83,8 @@ About this site:
   with Claude Code.
 - Tech stack used to build the site itself: Next.js 16 (App Router, Turbopack),
   React 19, TypeScript, Tailwind CSS v4, and shadcn-style UI components.
-- Site sections: Home, About, Experience, Projects, Contact.
+- Site sections: Home, About, Experience, Projects, Research, Contact. The Research page has both
+  studies in full: question, method, results tables, findings and limitations.
 - This chat widget ("Ask about me") is itself one of the portfolio's features:
   a streaming AI chat backed by Google Gemini.
 

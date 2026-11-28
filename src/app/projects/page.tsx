@@ -8,7 +8,6 @@ import { PROJECTS, type Project } from "@/lib/ai/projects-data";
 const STATUS_LABELS: Record<Project["status"], string> = {
     live: "Live",
     built: "Built",
-    completed: "Completed",
     concept: "Concept",
 };
 
@@ -26,7 +25,11 @@ export default function ProjectsPage() {
                 <Link href="/experience" className="underline underline-offset-2 hover:text-white">
                     Experience
                 </Link>
-                .)
+                . My studies have their own{" "}
+                <Link href="/research" className="underline underline-offset-2 hover:text-white">
+                    Research
+                </Link>{" "}
+                page.)
             </p>
 
             <div className="mt-10 grid gap-6 sm:grid-cols-2">
@@ -97,8 +100,8 @@ export default function ProjectsPage() {
                                             href={project.liveHref}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            title={`${project.name} ${project.status === "completed" ? "project page" : "live demo"}`}
-                                            aria-label={`${project.name} ${project.status === "completed" ? "project page" : "live demo"}`}
+                                            title={`${project.name} live demo`}
+                                            aria-label={`${project.name} live demo`}
                                             className="flex size-7 items-center justify-center rounded-lg text-slate-400 transition-colors hover:text-white"
                                         >
                                             <HugeiconsIcon icon={ArrowUpRight01Icon} size={14} aria-hidden="true" />
