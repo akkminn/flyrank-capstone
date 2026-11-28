@@ -3,7 +3,14 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowUpRight01Icon, GithubIcon, Layers01Icon } from "@hugeicons/core-free-icons";
 
 import { PageContainer } from "@/components/page-container";
-import { PROJECTS } from "@/lib/ai/projects-data";
+import { PROJECTS, type Project } from "@/lib/ai/projects-data";
+
+const STATUS_LABELS: Record<Project["status"], string> = {
+    live: "Live",
+    built: "Built",
+    completed: "Completed",
+    concept: "Concept",
+};
 
 export default function ProjectsPage() {
     return (
@@ -26,7 +33,8 @@ export default function ProjectsPage() {
                 {PROJECTS.map((project) => (
                     <article
                         key={project.id}
-                        className="flex flex-col gap-3 rounded-2xl border border-white/10 bg-white/5 p-6"
+                        id={project.id}
+                        className="flex scroll-mt-24 flex-col gap-3 rounded-2xl border border-white/10 bg-white/5 p-6"
                     >
                         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                             <h2 className="text-lg font-semibold text-white">{project.name}</h2>
@@ -39,7 +47,7 @@ export default function ProjectsPage() {
                                     }
                                     aria-hidden="true"
                                 />
-                                {project.status === "live" ? "Live" : "Concept"}
+                                {STATUS_LABELS[project.status]}
                             </span>
                         </div>
 
@@ -61,17 +69,17 @@ export default function ProjectsPage() {
                                     Try it — the &ldquo;Ask about me&rdquo; button in the
                                     corner of every page.
                                 </p>
-                            ) : (
+                            ) : project.href.startsWith("/projects/") ? (
                                 <Link
                                     href={project.href}
                                     className="text-sm font-medium text-slate-300 hover:text-white"
                                 >
                                     View project →
                                 </Link>
-                            )}
+                            ) : null}
 
                             {(project.githubHref || project.liveHref) && (
-                                <div className="flex items-center gap-1.5">
+                                <div className="ml-auto flex items-center gap-1.5">
                                     {project.githubHref && (
                                         <a
                                             href={project.githubHref}
@@ -89,8 +97,8 @@ export default function ProjectsPage() {
                                             href={project.liveHref}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            title={`${project.name} live demo`}
-                                            aria-label={`${project.name} live demo`}
+                                            title={`${project.name} ${project.status === "completed" ? "project page" : "live demo"}`}
+                                            aria-label={`${project.name} ${project.status === "completed" ? "project page" : "live demo"}`}
                                             className="flex size-7 items-center justify-center rounded-lg text-slate-400 transition-colors hover:text-white"
                                         >
                                             <HugeiconsIcon icon={ArrowUpRight01Icon} size={14} aria-hidden="true" />

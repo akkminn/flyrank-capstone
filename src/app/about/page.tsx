@@ -18,8 +18,9 @@ export default function AboutPage() {
             <p className="mt-4 max-w-4xl text-lg text-slate-300">
                 I'm a software developer based in Bangkok, studying B.Sc. Information
                 and Communication Technology at Rangsit University (CGPA 3.98/4.00).
-                I'm currently a Front-end AI Engineering Intern at FlyRank, building
-                AI-integrated web interfaces.
+                I recently completed a Front-end AI Engineering internship at FlyRank,
+                building AI-integrated web interfaces, and I'm a full-stack developer
+                on a production management system.
             </p>
 
             <div className="mt-10 space-y-6">
@@ -31,11 +32,13 @@ export default function AboutPage() {
                     <p className="text-slate-300">
                         Most of my time goes into a production system for a Myanmar
                         Buddhist meditation organization — a Vue 3 + Spring Boot
-                        internal management platform I've contributed over 800 commits
-                        to since February 2025, across both the frontend and backend.
-                        Alongside that, I build smaller AI-powered tools on my own:
-                        a study platform that turns notes into quizzes, and a daily
-                        restaurant-menu bot for students near campus.
+                        internal management platform I've contributed over 900 commits
+                        to since December 2024, across both the frontend and backend.
+                        Alongside that, I build smaller tools on my own and with
+                        classmates: a study platform that turns notes into quizzes,
+                        a daily restaurant-menu bot for students near campus, a
+                        student performance tracker, and a pre-order site with 3D
+                        product scenes for a university booth.
                     </p>
                 </article>
 
@@ -48,7 +51,10 @@ export default function AboutPage() {
                         I co-authored a research paper on how generative-AI tools
                         relate to real job-search outcomes for ICT students — the
                         headline finding was that it's not how often people use AI
-                        that predicts outcomes, but what they use it for. I also led
+                        that predicts outcomes, but what they use it for. In a second
+                        study, my team and I built models that flag which Thai road
+                        crashes turn fatal, tested on a held-out year and replicated
+                        on UK data. I also led
                         a 19-person committee organizing a 64-attendee AI symposium at
                         Rangsit University, and previously spent 34 weeks volunteering
                         as a mathematics teacher.

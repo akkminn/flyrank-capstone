@@ -62,6 +62,14 @@ describe("runCommand", () => {
             });
         });
 
+        it("opens a project without a detail page at its card on the Projects page", () => {
+            expect(runCommand("open sipcrunch")).toMatchObject({
+                type: "navigate",
+                href: "/projects#sip-and-crunch",
+            });
+            expect(runCommand("open SmartRSU")).toMatchObject({ type: "navigate", href: "/projects#smartrsu" });
+        });
+
         it("says so when the project does not exist", () => {
             expect(linesOf("open nothing")).toContain("no such project: nothing");
         });

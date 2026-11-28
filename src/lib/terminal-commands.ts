@@ -56,8 +56,8 @@ const COMMANDS: Record<string, Command> = {
         summary: "where Minn has worked",
         run: () =>
             output(
-                "2026-07 to now      Front-end AI Engineering Intern, FlyRank AI",
-                "2025-02 to now      Full-Stack Developer, Theinngu Yogi Management System",
+                "2024-12 to now      Full-Stack Developer, Theinngu Yogi Management System",
+                "2026-07 to 2026-09  Front-end AI Engineering Intern, FlyRank AI",
                 "2021-07 to 2022-02  Volunteer Mathematics Teacher, Zee Kwat Academy",
                 "",
                 'Run "cd experience" for the full story.'
