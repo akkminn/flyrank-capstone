@@ -137,7 +137,7 @@ export default function ContactPage() {
                                 value={name}
                                 onChange={(event) => setName(event.target.value)}
                                 placeholder="Jane Doe"
-                                className="w-full rounded-xl border border-white/10 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:outline-none"
+                                className="w-full rounded-xl border border-white/10 bg-slate-950 px-3.5 py-2.5 text-base text-white sm:text-sm"
                             />
                         </div>
 
@@ -152,7 +152,7 @@ export default function ContactPage() {
                                 value={replyTo}
                                 onChange={(event) => setReplyTo(event.target.value)}
                                 placeholder="jane@example.com"
-                                className="w-full rounded-xl border border-white/10 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:outline-none"
+                                className="w-full rounded-xl border border-white/10 bg-slate-950 px-3.5 py-2.5 text-base text-white sm:text-sm"
                             />
                         </div>
 
@@ -167,7 +167,7 @@ export default function ContactPage() {
                                 value={message}
                                 onChange={(event) => setMessage(event.target.value)}
                                 placeholder="What are you working on?"
-                                className="w-full resize-none rounded-xl border border-white/10 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:outline-none"
+                                className="w-full resize-none rounded-xl border border-white/10 bg-slate-950 px-3.5 py-2.5 text-base text-white sm:text-sm"
                             />
                         </div>
 

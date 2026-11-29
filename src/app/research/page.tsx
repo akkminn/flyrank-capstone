@@ -7,7 +7,7 @@ import { ResearchStudy } from "@/components/research/research-study";
 import { STUDIES } from "@/lib/research-data";
 
 export const metadata: Metadata = {
-    title: "Research — Aung Ko Ko Minn",
+    title: "Research",
     description:
         "Two team studies from Rangsit University: predicting which Thai road crashes turn fatal, and how generative-AI tools relate to students' job-search outcomes.",
 };

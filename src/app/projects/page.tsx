@@ -1,9 +1,16 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowUpRight01Icon, GithubIcon, Layers01Icon } from "@hugeicons/core-free-icons";
 
 import { PageContainer } from "@/components/page-container";
 import { PROJECTS, type Project } from "@/lib/ai/projects-data";
+
+export const metadata: Metadata = {
+    title: "Projects",
+    description:
+        "Selected personal and university software projects by Aung Ko Ko Minn, including StudyBuddy, MenuChecker, SIP & CRUNCH, and SmartRSU.",
+};
 
 const STATUS_LABELS: Record<Project["status"], string> = {
     live: "Live",

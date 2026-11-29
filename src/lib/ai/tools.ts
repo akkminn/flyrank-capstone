@@ -7,6 +7,10 @@ function delay(ms: number) {
     return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+function normalizeProjectName(value: string): string {
+    return value.toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
 export const portfolioChatTools = {
     getProjects: tool({
         description:
@@ -16,18 +20,21 @@ export const portfolioChatTools = {
                 .string()
                 .optional()
                 .describe(
-                    'A specific project name to look up, e.g. "Study Buddy". Omit to list every project.'
+                    'A specific project name to look up, e.g. "StudyBuddy". Omit to list every project.'
                 ),
         }),
         execute: async ({ name }) => {
             await delay(600);
 
-            if (!name) {
+            if (!name?.trim()) {
                 return { projects: PROJECTS };
             }
 
+            const query = normalizeProjectName(name);
             const match = PROJECTS.find(
-                (project) => project.name.toLowerCase() === name.toLowerCase()
+                (project) =>
+                    normalizeProjectName(project.name) === query ||
+                    normalizeProjectName(project.id) === query
             );
 
             // Not finding a match by name is a normal "no results" outcome,

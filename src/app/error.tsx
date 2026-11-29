@@ -21,7 +21,7 @@ export default function ErrorBoundary({
     return (
         <PageContainer>
             <div className="flex flex-col items-start gap-4 rounded-2xl border border-red-500/20 bg-red-500/10 px-6 py-8">
-                <HugeiconsIcon icon={Alert01Icon} size={28} className="text-red-300" />
+                <HugeiconsIcon icon={Alert01Icon} size={28} aria-hidden="true" className="text-red-300" />
                 <div>
                     <h1 className="text-xl font-semibold text-white">
                         Something broke on this page

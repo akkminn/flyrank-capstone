@@ -1,5 +1,7 @@
 import { PageContainer } from "@/components/page-container";
 
+export const dynamic = "force-dynamic";
+
 type HealthResponse = {
     status: string;
     service: string;

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { PROJECTS } from "@/lib/ai/projects-data";
+import { STUDIES } from "@/lib/research-data";
 
 import { complete, runCommand } from "./terminal-commands";
 
@@ -15,9 +16,14 @@ const linesOf = (input: string) => {
 describe("runCommand", () => {
     it("lists every command in help", () => {
         const help = linesOf("help");
-        for (const name of ["whoami", "projects", "skills", "contact", "cd <page>", "open <project>", "clear", "exit"]) {
+        for (const name of ["whoami", "projects", "research", "skills", "contact", "cd <page>", "open <project>", "clear", "exit"]) {
             expect(help).toContain(name);
         }
+    });
+
+    it("lists the real studies from research-data", () => {
+        const lines = linesOf("research");
+        for (const study of STUDIES) expect(lines).toContain(study.shortTitle);
     });
 
     it("answers whoami with only facts the site already states", () => {

@@ -1,8 +1,23 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
 import { PageContainer } from "@/components/page-container";
+
+export const metadata: Metadata = {
+    title: "StudyBuddy",
+    description:
+        "StudyBuddy — an AI-powered learning platform that turns uploaded class notes into gamified quizzes and smart flashcards.",
+};
 
 export default function StudyBuddyPage() {
     return (
         <PageContainer>
+            <Link
+                href="/projects"
+                className="mb-6 inline-block font-mono text-xs text-slate-400 transition-colors hover:text-white"
+            >
+                ← Back to projects
+            </Link>
             <h1 className="text-3xl font-bold tracking-tight">StudyBuddy</h1>
             <p className="mt-4 max-w-2xl text-lg text-slate-300">
                 An AI-powered learning platform that turns uploaded class notes into

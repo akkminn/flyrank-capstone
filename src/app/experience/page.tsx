@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
 import {
@@ -11,6 +12,12 @@ import {
 } from "@hugeicons/core-free-icons";
 
 import { PageContainer } from "@/components/page-container";
+
+export const metadata: Metadata = {
+    title: "Experience",
+    description:
+        "Professional software engineering experience, research studies, leadership, and certifications of Aung Ko Ko Minn.",
+};
 
 type Role = {
     title: string;

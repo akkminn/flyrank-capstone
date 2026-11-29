@@ -68,7 +68,14 @@ export async function POST(req: Request) {
         });
     }
 
-    const validation = validateChatRequest(await req.json());
+    let body: unknown;
+    try {
+        body = await req.json();
+    } catch {
+        return new Response("Malformed request.", { status: 400 });
+    }
+
+    const validation = validateChatRequest(body);
     if (!validation.ok) {
         return new Response(validation.error, { status: 400 });
     }

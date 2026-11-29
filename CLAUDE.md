@@ -90,7 +90,7 @@ padding/max-width) and rely on the root layout for the header — don't
 re-declare page background/text theming per-page. `PageContainer`'s
 horizontal padding (`px-4`) has two independent copies that must be changed
 together: `Navigation`'s header row and `HeroBackdrop`'s control row (the
-Animation switch on the home page). All three share `mx-auto max-w-4xl`, so
+Animation switch on the home page). All three share `mx-auto max-w-5xl`, so
 their left/right edges line up only if the `px-*` value matches everywhere.
 
 `.next/` is build output and is gitignored; never hand-edit or commit it.
