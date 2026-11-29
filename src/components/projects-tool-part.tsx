@@ -34,6 +34,7 @@ export function ProjectsToolPart({ part }: { part: ProjectsToolUIPart }) {
                     <HugeiconsIcon
                         icon={Loading03Icon}
                         size={16}
+                        aria-hidden="true"
                         className="shrink-0 animate-spin text-slate-400"
                     />
                     {part.input?.name
@@ -54,6 +55,7 @@ export function ProjectsToolPart({ part }: { part: ProjectsToolUIPart }) {
                     <HugeiconsIcon
                         icon={FolderSearchIcon}
                         size={16}
+                        aria-hidden="true"
                         className="mt-0.5 shrink-0 text-slate-400"
                     />
                     <div className="flex flex-col items-start gap-1 text-sm">
@@ -81,6 +83,7 @@ export function ProjectsToolPart({ part }: { part: ProjectsToolUIPart }) {
                     <HugeiconsIcon
                         icon={Alert01Icon}
                         size={18}
+                        aria-hidden="true"
                         className="mt-0.5 shrink-0 text-red-300"
                     />
                     <p className="text-sm leading-relaxed text-red-200">{part.errorText}</p>
@@ -127,7 +130,7 @@ function ProjectCard({ project }: { project: Project }) {
 
             <span className="flex items-center gap-1 text-xs font-medium text-slate-300 group-hover:text-white">
                 View project
-                <HugeiconsIcon icon={ArrowRight02Icon} size={14} />
+                <HugeiconsIcon icon={ArrowRight02Icon} size={14} aria-hidden="true" />
             </span>
         </Link>
     );

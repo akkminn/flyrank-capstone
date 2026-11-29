@@ -13,8 +13,14 @@ const NAV_LINKS = [
     { href: "/about", label: "About" },
     { href: "/experience", label: "Experience" },
     { href: "/projects", label: "Projects" },
+    { href: "/research", label: "Research" },
     { href: "/contact", label: "Contact" },
 ];
+
+function isRouteActive(pathname: string, href: string): boolean {
+    if (href === "/") return pathname === "/";
+    return pathname === href || pathname.startsWith(`${href}/`);
+}
 
 export function Navigation() {
     const pathname = usePathname();
@@ -44,7 +50,7 @@ export function Navigation() {
 
                 <nav className="hidden items-center gap-6 md:flex" aria-label="Primary">
                     {NAV_LINKS.map((link) => {
-                        const isActive = pathname === link.href;
+                        const isActive = isRouteActive(pathname, link.href);
                         return (
                             <Link
                                 key={link.href}
@@ -82,7 +88,7 @@ export function Navigation() {
                 >
                     <ul className="flex flex-col gap-4">
                         {NAV_LINKS.map((link) => {
-                            const isActive = pathname === link.href;
+                            const isActive = isRouteActive(pathname, link.href);
                             return (
                                 <li key={link.href}>
                                     <Link

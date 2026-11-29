@@ -62,6 +62,7 @@ flyrank-capstone/
 │   │   ├── layout.tsx          # Root layout: renders <Navigation /> + <main>
 │   │   ├── page.tsx            # Home
 │   │   ├── about/, contact/, experience/, projects/, projects/studybuddy/
+│   │   ├── research/page.tsx   # Both studies in full (data: lib/research-data.ts)
 │   │   ├── health/page.tsx     # Simple status/health route
 │   │   ├── fonts/              # Figtree, Syne, JetBrains Mono via next/font/local
 │   │   └── globals.css         # Tailwind import + design tokens
@@ -73,9 +74,11 @@ flyrank-capstone/
 │   │   ├── terminal-session.tsx    # Lazy chunk: prompt, history, Tab completion
 │   │   ├── open-terminal-button.tsx # Hero button; opens the terminal via an event
 │   │   ├── page-container.tsx  # Shared max-width/padding wrapper for pages
+│   │   ├── research/           # ResearchStudy section + accessible ResultsTable
 │   │   └── ui/                 # shadcn-style primitives (e.g. button.tsx)
 │   ├── lib/utils.ts            # `cn()` class-merge helper
 │   ├── lib/terminal-commands.ts # Pure command table + Tab completion (tested)
+│   ├── lib/research-data.ts    # Study content, numbers copied exactly from the papers
 │   └── assets/                 # Imported images
 ├── components.json             # shadcn config
 ├── postcss.config.mjs          # Tailwind v4 PostCSS plugin
@@ -87,7 +90,7 @@ padding/max-width) and rely on the root layout for the header — don't
 re-declare page background/text theming per-page. `PageContainer`'s
 horizontal padding (`px-4`) has two independent copies that must be changed
 together: `Navigation`'s header row and `HeroBackdrop`'s control row (the
-Animation switch on the home page). All three share `mx-auto max-w-4xl`, so
+Animation switch on the home page). All three share `mx-auto max-w-5xl`, so
 their left/right edges line up only if the `px-*` value matches everywhere.
 
 `.next/` is build output and is gitignored; never hand-edit or commit it.

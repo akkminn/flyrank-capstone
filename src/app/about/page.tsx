@@ -1,7 +1,15 @@
+import type { Metadata } from "next";
+import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Award01Icon, HeartIcon, SourceCodeIcon, User03Icon } from "@hugeicons/core-free-icons";
 
 import { PageContainer } from "@/components/page-container";
+
+export const metadata: Metadata = {
+    title: "About",
+    description:
+        "About Aung Ko Ko Minn — Bangkok-based software developer studying ICT at Rangsit University, building full-stack and AI-integrated web apps.",
+};
 
 const LANGUAGES = ["Burmese (native)", "English (fluent)", "Mandarin (learning)"];
 const INTERESTS = ["Coding", "Teaching", "Chess", "UI/UX design"];
@@ -25,14 +33,14 @@ export default function AboutPage() {
 
             <div className="mt-10 space-y-6">
                 <article className="rounded-2xl border border-white/10 bg-white/5 p-6">
-                    <div className="mb-2 flex items-center gap-2 font-mono text-xs text-slate-400">
+                    <h2 className="mb-2 flex items-center gap-2 font-mono text-xs font-normal text-slate-400">
                         <HugeiconsIcon icon={SourceCodeIcon} size={14} aria-hidden="true" />
                         How I work
-                    </div>
+                    </h2>
                     <p className="text-slate-300">
                         Most of my time goes into a production system for a Myanmar
                         Buddhist meditation organization — a Vue 3 + Spring Boot
-                        internal management platform I've contributed over 900 commits
+                        internal management platform I&apos;ve contributed over 900 commits
                         to since December 2024, across both the frontend and backend.
                         Alongside that, I build smaller tools on my own and with
                         classmates: a study platform that turns notes into quizzes,
@@ -43,14 +51,14 @@ export default function AboutPage() {
                 </article>
 
                 <article className="rounded-2xl border border-white/10 bg-white/5 p-6">
-                    <div className="mb-2 flex items-center gap-2 font-mono text-xs text-slate-400">
+                    <h2 className="mb-2 flex items-center gap-2 font-mono text-xs font-normal text-slate-400">
                         <HugeiconsIcon icon={Award01Icon} size={14} aria-hidden="true" />
                         Research &amp; leadership
-                    </div>
+                    </h2>
                     <p className="text-slate-300">
                         I co-authored a research paper on how generative-AI tools
                         relate to real job-search outcomes for ICT students — the
-                        headline finding was that it's not how often people use AI
+                        headline finding was that it&apos;s not how often people use AI
                         that predicts outcomes, but what they use it for. In a second
                         study, my team and I built models that flag which Thai road
                         crashes turn fatal, tested on a held-out year and replicated
@@ -59,13 +67,19 @@ export default function AboutPage() {
                         Rangsit University, and previously spent 34 weeks volunteering
                         as a mathematics teacher.
                     </p>
+                    <Link
+                        href="/research"
+                        className="mt-4 inline-block text-sm font-medium text-slate-300 hover:text-white"
+                    >
+                        Read both studies →
+                    </Link>
                 </article>
 
                 <article className="rounded-2xl border border-white/10 bg-white/5 p-6">
-                    <div className="mb-2 flex items-center gap-2 font-mono text-xs text-slate-400">
+                    <h2 className="mb-2 flex items-center gap-2 font-mono text-xs font-normal text-slate-400">
                         <HugeiconsIcon icon={HeartIcon} size={14} aria-hidden="true" />
                         Beyond code
-                    </div>
+                    </h2>
                     <p className="text-slate-300">
                         Outside of work, I enjoy chess, UI/UX design, and teaching
                         technical material to people who aren't specialists in it.

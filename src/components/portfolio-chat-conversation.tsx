@@ -74,7 +74,7 @@ function lastAssistantText(messages: PortfolioUIMessage[]): string {
  */
 export function ChatConversation({ isOpen }: { isOpen: boolean }) {
     const [input, setInput] = useState("");
-    const { messages, sendMessage, status, stop, error } = useChat<PortfolioUIMessage>({
+    const { messages, sendMessage, regenerate, status, stop, error } = useChat<PortfolioUIMessage>({
         transport: new DefaultChatTransport({ api: "/api/portfolio-chat" }),
     });
 
@@ -167,9 +167,7 @@ export function ChatConversation({ isOpen }: { isOpen: boolean }) {
     }
 
     function retryLastMessage() {
-        const lastUserMessage = [...messages].reverse().find((message) => message.role === "user");
-        const text = lastUserMessage?.parts.find((part) => part.type === "text")?.text;
-        if (text) sendMessage({ text });
+        regenerate();
     }
 
     function askSuggestion(text: string) {

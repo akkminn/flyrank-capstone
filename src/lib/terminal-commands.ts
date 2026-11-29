@@ -1,5 +1,6 @@
 import { TECH } from "@/components/hero/hero-config";
 import { PROJECTS } from "@/lib/ai/projects-data";
+import { STUDIES } from "@/lib/research-data";
 
 // What the terminal does with a line of input. Kept free of React so the whole
 // command set can be tested as plain functions.
@@ -14,6 +15,7 @@ const PAGES: Record<string, string> = {
     about: "/about",
     experience: "/experience",
     projects: "/projects",
+    research: "/research",
     contact: "/contact",
 };
 
@@ -70,6 +72,15 @@ const COMMANDS: Record<string, Command> = {
                 ...PROJECTS.map((project) => `* ${project.name}: ${project.summary}`),
                 "",
                 'Run "open <name>" to see one, for example "open studybuddy".'
+            ),
+    },
+    research: {
+        summary: "Minn's published studies",
+        run: () =>
+            output(
+                ...STUDIES.map((study) => `* ${study.shortTitle} (${study.course}, ${study.year})`),
+                "",
+                'Run "cd research" to read both studies in full.'
             ),
     },
     skills: {

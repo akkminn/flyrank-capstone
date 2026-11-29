@@ -1,8 +1,23 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
 import { PageContainer } from "@/components/page-container";
+
+export const metadata: Metadata = {
+    title: "MenuChecker",
+    description:
+        "MenuChecker — a daily restaurant-menu digest for Myanmar restaurants near Rangsit University, delivered over Line.",
+};
 
 export default function MenuCheckerPage() {
     return (
         <PageContainer>
+            <Link
+                href="/projects"
+                className="mb-6 inline-block font-mono text-xs text-slate-400 transition-colors hover:text-white"
+            >
+                ← Back to projects
+            </Link>
             <h1 className="text-3xl font-bold tracking-tight">MenuChecker</h1>
             <p className="mt-4 max-w-2xl text-lg text-slate-300">
                 A daily restaurant-menu digest for Myanmar restaurants near Rangsit

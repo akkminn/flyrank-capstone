@@ -29,9 +29,19 @@ const jetbrainsMono = localFont({
 });
 
 export const metadata: Metadata = {
-    title: "Aung Ko Ko Minn — Developer Portfolio",
-    description: "Software developer portfolio",
+    title: {
+        default: "Aung Ko Ko Minn — Developer Portfolio",
+        template: "%s — Aung Ko Ko Minn",
+    },
+    description:
+        "Software developer based in Bangkok building maintainable frontend, full-stack, and AI-integrated web applications.",
     icons: { icon: "/favicon.svg" },
+    openGraph: {
+        title: "Aung Ko Ko Minn — Developer Portfolio",
+        description:
+            "Software developer based in Bangkok building maintainable frontend, full-stack, and AI-integrated web applications.",
+        type: "website",
+    },
 };
 
 export default function RootLayout({
